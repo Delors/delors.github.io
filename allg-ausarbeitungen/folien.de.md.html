@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="author" content="Michael Eichberg" />
+<meta name="keywords" content="&quot;Ausarbeitungen&quot;, &quot;Bewertungskriterien&quot;" />
+<meta name="description" content="Hinweise und Bewertungskriterien bei schriftlichen Ausarbeitungen" lang="de" xml:lang="de" />
+<meta name="id" content="allgemein-ausarbeitungen" />
+<meta name="first-slide" content="last-viewed" />
+<meta name="exercises-passwords" content="MTAwMDAw:73vvRwP68G4r4bSmsYzkjsCCYFSfkqAwHbLGXTwhUNs=:GwA7jKDAJ19k3L4l:+NNIQ38anTLnLFlSnXTu3umEyQ==" />
+<meta name="version" content="LD2 RENAISSANCE" />
+<title>Seminar-, Projekt- und Bachelorarbeiten: Hinweise und Bewertungskriterien</title>
+<link rel="stylesheet" href="../shared/ext/katex/katex.min.css" />
+<script src="../LectureDoc2/dist/src/ld.js" type="module"></script>
+<link rel="stylesheet" href="../LectureDoc2/dist/src/ld.css" />
+<style>@import url("../LectureDoc2/dist/src/css/themes/dhbw.css") layer(theme);</style>
+<style>/* ---------------------------------------------------------------------------
+   Shared classes for the SVG drawings of LectureDoc2 decks.
+
+   Include with `ld.include-styles` (in a project: in `myst.yml`, together with
+   `ld-svg-defs.svg` in `ld.include-globals`). Documentation:
+   LectureDoc2Author/docs-svgs.md; the colour model: LectureDoc2/SVGs.md.
+
+   - Opt-in only: every rule needs an `ld-` class and matches only inside an
+     <svg>. Nothing here styles `line`, `path` or `text` as such, so drawings
+     that do not use the classes are unaffected.
+   - Everything paints with `currentColor`. The colour modifiers (`ld-muted`,
+     `ld-accent`, ...) only set `color`, so they work on a single element as
+     well as on a <g> or the root <svg>, and they follow the surrounding
+     [data-theme] (admonitions!).
+   - Lengths are in `em`, i.e. relative to the drawing's font-size. A drawing
+     that sets the size of a normal label as `font-size` on its root gets
+     stroke widths and dash patterns that match every other drawing.
+   - All rules sit in the cascade layer `ld-svg`. A deck's own CSS is not
+     layered and therefore always wins, whatever its specificity.
+   --------------------------------------------------------------------------- */
+
+@layer ld-svg {
+    /* ---- colour modifiers ------------------------------------------------ */
+
+    svg.ld-muted,
+    svg .ld-muted {
+        color: var(--muted-color);
+    }
+    svg.ld-accent,
+    svg .ld-accent {
+        color: var(--accent-color);
+    }
+    svg.ld-danger,
+    svg .ld-danger {
+        color: var(--danger-color);
+    }
+    svg.ld-success,
+    svg .ld-success {
+        color: var(--success-color);
+    }
+    svg.ld-info,
+    svg .ld-info {
+        color: var(--info-color);
+    }
+    svg.ld-warning,
+    svg .ld-warning {
+        color: var(--warning-color);
+    }
+
+    /* ---- lines ----------------------------------------------------------- */
+
+    svg .ld-line,
+    svg .ld-connector {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 0.1em;
+    }
+
+    /* A line with an arrowhead (ld-svg-defs.svg). The tip lies
+       1.5 x stroke-width beyond the line's end point. */
+    svg .ld-connector {
+        marker-end: url(#ld-arrow);
+    }
+
+    /* A marker is coloured where it is defined, not where it is used; the
+       modifiers therefore also have to switch the marker. Put the modifier on
+       the connector itself or on its closest group. */
+    :is(svg.ld-muted, svg .ld-muted) .ld-connector,
+    svg .ld-connector.ld-muted {
+        marker-end: url(#ld-arrow-muted);
+    }
+    :is(svg.ld-accent, svg .ld-accent) .ld-connector,
+    svg .ld-connector.ld-accent {
+        marker-end: url(#ld-arrow-accent);
+    }
+    :is(svg.ld-danger, svg .ld-danger) .ld-connector,
+    svg .ld-connector.ld-danger {
+        marker-end: url(#ld-arrow-danger);
+    }
+    :is(svg.ld-success, svg .ld-success) .ld-connector,
+    svg .ld-connector.ld-success {
+        marker-end: url(#ld-arrow-success);
+    }
+    :is(svg.ld-info, svg .ld-info) .ld-connector,
+    svg .ld-connector.ld-info {
+        marker-end: url(#ld-arrow-info);
+    }
+    :is(svg.ld-warning, svg .ld-warning) .ld-connector,
+    svg .ld-connector.ld-warning {
+        marker-end: url(#ld-arrow-warning);
+    }
+
+    svg .ld-dashed {
+        stroke-dasharray: 0.4em 0.25em;
+    }
+    svg .ld-dotted {
+        stroke-dasharray: 0 0.25em;
+        stroke-linecap: round;
+    }
+
+    /* ---- shapes ---------------------------------------------------------- */
+
+    svg .ld-box {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 0.1em;
+    }
+    /* Three fill levels of the current colour: background region, element,
+       emphasised element. They stack: a cell on a panel is darker still. */
+    svg .ld-panel {
+        fill: currentColor;
+        fill-opacity: 0.1;
+    }
+    svg .ld-cell {
+        fill: currentColor;
+        fill-opacity: 0.3;
+    }
+    svg .ld-highlight {
+        fill: currentColor;
+        fill-opacity: 0.65;
+    }
+
+    /* ---- text ------------------------------------------------------------ */
+
+    svg .ld-label {
+        fill: currentColor;
+    }
+    /* Text on a filled shape (e.g. on an ld-highlight). */
+    svg .ld-label-on-fill {
+        fill: var(--background-color);
+    }
+    /* Deliberately no `text-anchor` here: on a <tspan> in the middle of a
+       line it would re-anchor that chunk. Centre on the <text> or the <g>. */
+    svg .ld-mono {
+        font-family: var(--monospaced-font-family);
+    }
+}
+</style>
+</head>
+<body data-theme="<light-dark>">
+<ld-globals><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!--
+    Shared definitions for the SVG drawings of LectureDoc2 decks.
+
+    Include this file ONCE per document with `ld.include-globals` (in a project:
+    in `myst.yml`, together with `ld-svg.css` in `ld.include-styles`). It is put
+    verbatim into <ld-globals>; every drawing inlined with {include-svg} can
+    then use the markers with `marker-end="url(#ld-arrow)"`.
+
+    Documentation: LectureDoc2Author/docs-svgs.md (catalog and usage) and
+    LectureDoc2/SVGs.md (why shared definitions live in <ld-globals>).
+
+    All markers follow the same rules:
+
+    - markerUnits="strokeWidth": a marker scales with the line it sits on.
+    - orient="auto-start-reverse": used as `marker-start`, an arrowhead points
+      backwards - one marker also draws a double-headed arrow.
+    - The outermost painted point lies exactly 1.5 x stroke-width beyond the
+      end point of the line. To let a tip touch a target, end the line
+      1.5 x stroke-width before it. The line's own (butt) end is hidden under
+      the head: 1.5 x stroke-width before the tip the head is already wider
+      than the line.
+    - Colour: `currentColor`, resolved at the DEFINITION site. <ld-globals> is
+      a child of <body>, which carries [data-theme] and therefore
+      `color: var(--color)` - so the plain markers have the deck's foreground
+      colour. The coloured variants set `color` to a theme variable on the
+      <marker> itself. Neither `light-dark()` (follows the OS only) nor
+      `context-stroke` (not implemented in WebKit) is used; see SVGs.md.
+    - A marker takes the colour of <body>, not of the admonition a drawing
+      sits in. Inside an admonition with its own theme, prefer a variant.
+-->
+<defs>
+
+    <!-- Filled arrowhead: 6 long, 5 wide; tip at +1.5, back at -4.5. -->
+    <marker id="ld-arrow" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+
+    <!-- The same arrowhead in the theme's semantic colours. -->
+    <marker id="ld-arrow-muted" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--muted-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-accent" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--accent-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-danger" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--danger-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-success" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--success-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-info" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--info-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-warning" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--warning-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+
+    <!-- Open arrowhead (chevron), same opening angle as ld-arrow. The mitred
+         vertex sits at +0.2; the mitre reaches +1.5. -->
+    <marker id="ld-arrow-open" viewBox="-5 -2.5 6.5 5" refX="0" refY="0"
+            markerWidth="6.5" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" overflow="visible">
+        <path d="M -4.3 -1.875 L 0.2 0 L -4.3 1.875" fill="none"
+              stroke="currentColor" stroke-width="1"
+              stroke-linejoin="miter" stroke-miterlimit="4" />
+    </marker>
+
+    <!-- Dot, centred on the end point (e.g. the start of a flow). -->
+    <marker id="ld-dot" viewBox="-1.5 -1.5 3 3" refX="0" refY="0"
+            markerWidth="3" markerHeight="3" markerUnits="strokeWidth">
+        <circle r="1.5" fill="currentColor" />
+    </marker>
+
+</defs>
+</svg>
+</ld-globals>
+<template>
+<ld-topic id="allgemein-ausarbeitungen"><h1 class="title">Seminar-, Projekt- und Bachelorarbeiten: Hinweise und Bewertungskriterien</h1><dl class="docinfo"><dt class="dozent">Dozent<span class="colon">:</span></dt><dd class="dozent"><a class="reference external" href="../cv/folien.de.md.html">Prof. Dr. Michael Eichberg</a></dd><dt class="contact">Kontakt<span class="colon">:</span></dt><dd class="contact"><a class="reference external" href="mailto:michael.eichberg@dhbw.de">michael.eichberg@dhbw.de</a>
+, Raum 149B</dd><dt class="version">Version<span class="colon">:</span></dt><dd class="version">1.3.0.2</dd></dl><ld-supplemental><dl class="field-list"><dt>Folien<span class="colon">:</span></dt><dd><p><a class="reference external" href="https://delors.github.io/alg-ausarbeitungen/folien.de.md.html">https://delors.github.io/alg-ausarbeitungen/folien.de.md.html</a></p><p><a class="reference external" href="https://delors.github.io/alg-ausarbeitungen/folien.de.md.html.pdf">https://delors.github.io/alg-ausarbeitungen/folien.de.md.html.pdf</a></p></dd><dt>Fehler melden<span class="colon">:</span></dt><dd><p><a class="reference external" href="https://github.com/Delors/delors.github.io/issues">https://github.com/Delors/delors.github.io/issues</a></p></dd></dl><dl class="field-list simple"><dt>KI Verwendung<span class="colon">:</span></dt><dd><p>Bei der Erstellung der Unterlagen wurden KI Assistenten (insbesondere Claude
+aber ggf. auch ChatGPT, Ollama mit Gemma/LLama/Qwen oder OpenCode mit
+Kimi/Qwen/Deepseek...) unterstützend eingesetzt.
+Dies erfolgte insbesondere zur Unterstützung bei der Generierung von Grafiken
+(d. h. SVG Dateien), oder um sich Übersichtstabellen generieren zu lassen.
+Weiterhin wurde KI zur allgemeinen Qualitätssicherung eingesetzt.
+Inhalte, die ggf. von der KI vorgeschlagen wurden, wurden im Falle der
+Übernahme explizit validiert und angepasst.</p></dd></dl></ld-supplemental></ld-topic>
+<ld-topic class="center-child-elements" id="bewertungskriterien"><h2>Bewertungskriterien</h2><aside class="admonition" data-theme="hint"><p class="admonition-title" data-theme="hint-header">Hinweis</p><p>Die Bewertung erfolgt dahingehend, dass immer die beste Note als Standard gesetzt
+ist. Fehler führen dann zu mehr oder weniger großen Abzügen.</p></aside><aside class="admonition incremental" data-theme="hint"><p class="admonition-title" data-theme="hint-header">Hinweis</p><p>Die folgende Liste an Kriterien ist nicht abschließend! Bei einer konkreten
+Arbeit können noch weitere Kriterien auftauchen, die hier noch nicht beschrieben
+sind. Weiterhin sind manche Kriterien nicht immer relevant. Zum Beispiel ist im
+Rahmen von Seminararbeiten häufig keine besondere Evaluation zu erwarten.</p><p>Dieses Dokument wird unregelmäßig aktualisiert.</p></aside></ld-topic>
+<ld-topic id="bewertung-von-abgaben-zeitalter-von-ki"><h2>Bewertung von Abgaben Zeitalter von KI</h2><aside class="admonition" data-theme="attention"><p class="admonition-title" data-theme="attention-header">Achtung!</p><p>Die allgegenwärtige Verfügbarkeit von KI erlaubt die Anpassung der
+Bewertungskriterien für alle Formen von Abgaben:</p><ul class="simple"><li><p>Jede Aussage, die faktisch falsch ist, führt unmittelbar zu Punktabzug.</p></li><li><p>Jede Aussage, die in sich widersprüchlich ist, führt zu Punktabzug.</p></li><li><p>Jede Aussage, die überflüssig ist ("Blah Blah") und nicht dem Thema der
+Aufgabe/Präsentation dient, führt zu Punktabzug.</p></li><li><p>Unnötige Aussagen, die bekannte Inhalte (zum Beispiel aus dieser oder anderen
+Vorlesungen) wiederholen, führen zu Punktabzug.</p></li><li><p>Jede Aussage, die nicht durch eine Quelle oder durch eigene Experimente belegt
+werden kann, führt zu Punktabzug.</p></li><li><p>Qualifizierende Attribute („schneller“, „besser“, „schwerer“ ...) müssen durch
+konkrete Metriken belegt bzw. definiert werden, ansonsten führen sie zu
+Punktabzug.</p></li></ul></aside><ld-supplemental embed-in-document-flow=""><p>Der Einsatz von KI-Werkzeugen (z. B. ChatGPT, Gemini, GitHub Copilot, Claude
+etc.) ist grundsätzlich erlaubt und wird auch zur Überprüfung der obigen
+Kriterien empfohlen.</p><aside class="admonition" data-theme="hint"><p class="admonition-title" data-theme="hint-header">Hinweis</p><p>Die Auswirkung auf die Bewertung ist abhängig vom Kontext.</p></aside></ld-supplemental></ld-topic>
+<ld-topic id="inhaltliche-qualitat-bei-seminararbeiten-50"><h2>Inhaltliche Qualität (bei Seminararbeiten 50 %)</h2><ld-story><ul class="incremental-list"><li><p>Das Thema wird im Rahmen der Möglichkeiten umfassend untersucht. Die Tiefe der
+Darstellung ist konsistent und schlüssig. Die Arbeit verliert sich nicht in
+irrelevanten Details.</p></li><li><p>Die Darstellung der Grundlagen ist ausreichend, so dass Studierende im gleichen
+Semester die Arbeit ohne externe Lektüre verstehen können.</p></li><li><p>Die Grundlagen besprechen keine Inhalte, die bereits gelehrt wurden oder die
+nicht relevant sind.</p></li><li><p>Die Darstellung der Grundlagen erfolgt so, dass eindeutig zu erkennen ist,
+warum diese Grundlagen für den Rest der Arbeite notwendig sind (ggf. reichen
+ein oder zwei Sätze.) Eine zu umfangreiche Darstellung der Grundlagen führt zu
+einer Abwertung, da dies zwangsläufig zu einer unzureichenden Behandlung des
+eigentlichen Themas führt.</p></li><li><p>Die dargelegte Methodik erlaubt es - zumindest theoretisch - die
+Forschungsfragen qualitativ hochwertig zu beantworten. Können gewisse
+Evaluationen oder auch Messungen oder etwas Vergleichbares aufgrund der zur
+Verfügung stehenden Zeit nicht durchgeführt werden, dann ist dies klar
+erkenntlich beschrieben und die Auswirkung wird abgeschätzt.</p></li><li><p>Die Evaluation lässt klar erkennen, dass die Beantwortung der Forschungsfrage
+entweder erfolgreich oder nicht erfolgreich war. Wobei <em>nicht erfolgreich</em>
+bedeutet, dass keine finale Aussage bzgl. der Forschungsfrage getroffen werden
+konnte, da während der Durchführung der Arbeit unerwartete oder nicht beim
+Bearbeiter zu suchende Probleme aufgetaucht sind. Letzteres führt bei
+wissenschaftlichen Arbeiten nicht zu einer Abwertung, wenn die Begründung
+nachvollzogen werden kann.</p></li><li><p>Die Arbeit identifiziert Schwächen der Methodik eindeutig. Dies gilt
+insbesondere für jegliche Formen von Interviews. Oder auch zum Beispiel
+Performance Messungen und ähnliches. Insbesondere Interviews sollten — soweit
+möglich - nicht verwendet werden.</p></li><li><p>Alle Schlussfolgerungen sind eindeutig nachvollziehbar.</p></li><li><p>Die Arbeit bezieht sich auf aktuelle wissenschaftliche Quellen.
+Wissenschaftliche Quellen sind insbesondere bei Springer, IEEE, ACM und
+Elsevier zu finden; ggf. kann Google Scholar genutzt werden. Die
+Quellenangaben geben genau an in welchem Journal bzw. auf welcher Konferenz
+die Arbeit veröffentlicht wurde. Die Quellenangaben sind vollständig und
+konsistent. Lehrbücher, Blogs, Tutorials können natürlich auch angegeben
+werden, werden aber nicht als wissenschaftliche Quellen gewertet.</p><p>Trennen Sie Ihre Bibliografie explizit in wissenschaftliche und
+nicht-wissenschaftliche Quellen auf. D. h. Ihr Inhaltsverzeichnis hat zwei
+folgende Struktur:</p><ul class="simple"><li><p>Bibliografie</p><ul class="simple"><li><p>Wissenschaftliche Quellen</p></li><li><p>Sonstige Quellen</p></li></ul></li></ul><p>Führen Sie diese Trennung nicht durch, dann werden im Zweifel die Quellen als
+nicht-wissenschaftlich gewertet.</p></li></ul></ld-story></ld-topic>
+<ld-topic id="einhaltung-formaler-kriterien-bei-seminararbeiten-20"><h2>Einhaltung formaler Kriterien (bei Seminararbeiten 20%)</h2><ld-story><ul class="incremental-list"><li><p>Ist die Orthographie ausreichend? Eine <em>sehr geringe Anzahl</em> an Tippfehlern
+beziehungsweise Rechtschreibfehler führt zu keiner Abwertung. Sollten sich
+jedoch auf jeder Seite mehr als ein Fehler oder mehrere Fehler auf einer Seite
+befinden, dann führt dies zu einer Abwertung.</p></li><li><p>Sind alle Referenzen konsistent.</p></li><li><p>Sind die Angaben in der Bibliografie ausreichend, um die Quelle zu
+identifizieren.</p></li><li><p>Hält die Arbeit sich an die Längenvorgaben? Bei einer <em>Überschreitung oder
+Unterschreitung</em> von mehr als <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mtext> </mtext><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">10\,\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">%</span></span></span></span></span> wird in diesem Bereich maximal eine
+<span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2,0</mn></mrow><annotation encoding="application/x-tex">2{,}0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">0</span></span></span></span></span> erreicht. Bei einer Unterschreitung oder Überschreitung von <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mtext> </mtext><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">20\,\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">%</span></span></span></span></span>
+wird dieser Bereich mit <span class="math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5,0</mn></mrow><annotation encoding="application/x-tex">5{,}0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">5</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">0</span></span></span></span></span> bewertet. (Unter der Voraussetzung, dass
+vorher nicht explizit eine andere Regelung getroffen wurde.)</p></li><li><p>Sind alle Abbildungen korrekt aus dem Text heraus referenziert? Eine nicht
+referenzierte und erklärte Abbildung wird als nicht existent gewertet.</p></li><li><p>Ist die Arbeit unterschrieben?</p></li><li><p>Sind alle Verzeichnisse vorhanden und korrekt?</p></li><li><p>Bei PAs und BAs beginnt ein neuer Abschnitt auf oberster Ebene (z. B.
+<em>1. Einführung</em>) auf einer neuen Seite.</p></li><li><p>Ist die Länge der Abschnitte angemessen.</p><p>Ein Absatz hat normalerweise eine maximale Länge von einer halben Seite.</p><p>In der Regel hat ein Abschnitt auf dritter Ebene (z. B. 1.1.1) eine Länge von
+1/3 bis 3/4 einer Seite.</p><p>Abschnitte auf zweiter Ebene haben typischerweise nicht mehr als 2-3 Seiten
+und müssen durch entsprechende Unterabschnitte gegliedert sein.</p><aside class="admonition" data-theme="warning"><p class="admonition-title" data-theme="warning-header">Warnung</p><p>Abschnitte, die länger sind, sind in der Regel zu lang und führen zu einer
+Abwertung.</p></aside></li><li><p>Werden Aufzählungen und Nummerierungen konsistent und sinnvoll eingesetzt.
+Sind diese auch entsprechend ausgearbeitet oder nur als unstrukturierter
+Fließtext vorhanden?</p></li><li><p>Sind ausreichende Zusammenfassungen im Text vorhanden? D. h. Tabellen und
+Aufzählungen, die das besprochene kompakt darstellen.</p></li></ul></ld-story></ld-topic>
+<ld-topic id="qualitat-der-prasentation-der-textuellen-ausarbeitung-bei-seminararbeiten-30"><h2>Qualität der Präsentation/der textuellen Ausarbeitung (bei Seminararbeiten 30%)</h2><ld-story><ul class="incremental-list"><li><p>Präzise Formulierungen</p></li><li><p>Alles Gesagte ist dem Ziel der Arbeit dienlich, es gibt keine inhaltlichen
+Ausschweifungen zu Randaspekten, die dem Ziel nur bedingt oder gar nicht
+dienlich sind, beziehungsweise wo es nicht ersichtlich ist. Es ist unmittelbar
+ersichtlich warum ein bestimmter Aspekt behandelt wird.</p></li><li><p>Komplexe(re) Sachverhalte werden visualisiert.</p></li><li><p>Grafiken sind aussagekräftig, vollständig erklärt und visuell ansprechend.</p><aside class="admonition" data-theme="warning"><p class="admonition-title" data-theme="warning-header">Warnung</p><p>Sollte eine nicht-etablierte Darstellungsmethode verwendet werden, so ist
+diese im Text und mit einer Legende zu erklären.</p><p>Dies umfasst alle Elemente: von Boxen, über Einfärbungen bis hin zu
+Pfeilen/Pfeilspitzen, Linien und ggf. die Interpretation von bestimmten
+Angaben.</p><p>Im Allgemeinen empfiehlt es sich deswegen dringend auf etablierte
+Darstellungsformen (z. B. UML) zurückzugreifen.</p></aside></li><li><p>Codeabschnitte sind quasi vollständig im Fließtext erklärt. Die Codeabschnitte
+haben als Ganzes Relevanz für das Verständnis des entsprechenden Themas.</p></li></ul></ld-story></ld-topic>
+</template>
+</body>
+</html>
