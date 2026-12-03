@@ -308,7 +308,93 @@ Inhalte, die ggf. von der KI vorgeschlagen wurden, wurden im Falle der
 </code><small class="ln">7</small><code data-lineno="7"><span class="name class">Car</span> c <span class="operator">=</span> <span class="keyword">new</span> <span class="name class">Car</span><span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">;</span>
 </code><small class="ln">8</small><code data-lineno="8"><span class="name class">Rectangle</span><span class="punctuation">[</span><span class="punctuation">]</span> rs <span class="operator">=</span> <span class="keyword">new</span> <span class="name class">Rectangle</span><span class="punctuation">[</span><span class="literal number integer">10</span><span class="punctuation">]</span><span class="punctuation">;</span>
 </code><small class="ln">9</small><code data-lineno="9"><span class="name class">Rectangle</span><span class="punctuation">[</span><span class="punctuation">]</span> rs2 <span class="operator">=</span> <span class="keyword">new</span> <span class="name class">Rectangle</span><span class="punctuation">[</span><span class="punctuation">]</span><span class="punctuation">{</span><span class="keyword">new</span> <span class="name class">Rectangle</span><span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">,</span> <span class="keyword">new</span> <span class="name class">Rectangle</span><span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">}</span><span class="punctuation">;</span></code></pre></aside></ld-card><ld-card class="incremental"><p class="rubric">Exemplarische Speicherbelegung</p><pre class="code java copy-to-clipboard literal-block"><small class="ln">1</small><code data-lineno="1"><span class="name class">Rectangle</span> a <span class="operator">=</span> <span class="keyword">new</span> <span class="name class">Rectangle</span><span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">;</span>
-</code><small class="ln">2</small><code data-lineno="2"><span class="name class">Rectangle</span> b <span class="operator">=</span> a<span class="punctuation">;</span></code></pre><object class="align-center" data="images/objekte.svg" type="image/svg+xml" role="img" aria-label="Objekte im Speicher" width="1800px"></object></ld-card></ld-deck></ld-topic>
+</code><small class="ln">2</small><code data-lineno="2"><span class="name class">Rectangle</span> b <span class="operator">=</span> a<span class="punctuation">;</span></code></pre><div class="align-center" style="width: 70ch; height: 15.94ch;" aria-label="Objekte im Speicher"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 0 202 46" font-size="4">
+  <!-- Raster: Speicherzellen 12 × 12, Zeile y = 18…30.
+       Spalten: Anfang [0,16] (unterbrochen), a [16,28], frei [28,52],
+       Objekt [52,148] (8 Zellen), frei [148,160], b [160,172],
+       Unterbrechung [172,188], letzte Zelle [188,200]. -->
+
+  <!-- Überschrift -->
+  <text class="ld-label ld-muted" x="100" y="5" text-anchor="middle">Arbeitsspeicher (konzeptionell)</text>
+
+  <!-- Freie Zellen und Speicheranfang/-ende (Unterbrechungen als Wellenkante) -->
+  <g class="ld-box">
+    <path d="M 0 18 H 6.2 C 5 21.6 7.6 26.4 6.6 30 H 0 Z" />
+    <path d="M 16 18 V 30 H 9.4 C 10.4 26.4 7.8 21.6 9 18 Z" />
+    <rect x="28" y="18" width="12" height="12" />
+    <rect x="40" y="18" width="12" height="12" />
+    <rect x="148" y="18" width="12" height="12" />
+    <path d="M 172 18 H 178.2 C 177 21.6 179.6 26.4 178.6 30 H 172 Z" />
+    <path d="M 188 18 V 30 H 181.4 C 182.4 26.4 179.8 21.6 181 18 Z" />
+    <rect x="188" y="18" width="12" height="12" />
+  </g>
+
+  <!-- Referenzvariable a: enthält die Adresse des Objekts (b folgt in Schritt 2) -->
+  <g class="ld-success">
+    <rect class="ld-cell" x="16" y="18" width="12" height="12" />
+  </g>
+  <g class="ld-box">
+    <rect x="16" y="18" width="12" height="12" />
+    <rect x="160" y="18" width="12" height="12" />
+  </g>
+  <g class="ld-label ld-mono" font-size="1.8" text-anchor="middle">
+    <text x="22" y="24.6">0xabbff2dd</text>
+  </g>
+  <g class="ld-label" text-anchor="middle">
+    <text x="22" y="35.5">a</text>
+  </g>
+
+  <!-- Das Objekt: je zwei Zellen pro Attribut -->
+  <g class="ld-accent">
+    <rect class="ld-cell" x="52" y="18" width="24" height="12" />
+    <rect class="ld-panel" x="76" y="18" width="24" height="12" />
+    <rect class="ld-cell" x="100" y="18" width="24" height="12" />
+    <rect class="ld-panel" x="124" y="18" width="24" height="12" />
+  </g>
+  <g class="ld-box">
+    <rect x="52" y="18" width="24" height="12" />
+    <rect x="76" y="18" width="24" height="12" />
+    <rect x="100" y="18" width="24" height="12" />
+    <rect x="124" y="18" width="24" height="12" />
+  </g>
+  <!-- Zellgrenzen innerhalb eines Attributs nur angedeutet, damit der Name lesbar bleibt -->
+  <path class="ld-line" d="M 64 18 v 2 M 64 30 v -2 M 88 18 v 2 M 88 30 v -2 M 112 18 v 2 M 112 30 v -2 M 136 18 v 2 M 136 30 v -2" />
+  <g class="ld-label ld-mono" font-size="3.6" text-anchor="middle">
+    <text x="64" y="25.3">width</text>
+    <text x="88" y="25.3">height</text>
+    <text x="112" y="25.3">x</text>
+    <text x="136" y="25.3">y</text>
+  </g>
+
+  <!-- Objektgrenzen und Beschriftung -->
+  <g class="ld-line" style="stroke-width: 0.2em">
+    <line x1="52" y1="18" x2="52" y2="45" />
+    <line x1="148" y1="18" x2="148" y2="45" />
+  </g>
+  <text class="ld-label ld-muted" x="100" y="41" text-anchor="middle" font-style="italic">Objekt mit seinen Attributen</text>
+
+  <!-- Adressen (von unten nach oben zu lesen) -->
+  <g class="ld-label ld-mono" font-size="2.2" text-anchor="end">
+    <text transform="translate(2.2 31) rotate(-90)">0x00000000</text>
+    <text transform="translate(54.8 31) rotate(-90)">0xabbff2dd</text>
+    <text transform="translate(190.2 31) rotate(-90)">0xFFFFFFFF</text>
+  </g>
+
+  <!-- Referenz: a verweist auf den Anfang des Objekts;
+       die Linie endet 1,5 × stroke-width (0,6) vor der Zelle -->
+  <path class="ld-connector ld-dashed" d="M 22 18 V 11 H 52 V 17.4" />
+
+  <!-- Schritt 2: Rectangle b = a; – b erhält dieselbe Adresse -->
+  <g class="incremental">
+    <rect class="ld-cell ld-success" x="160" y="18" width="12" height="12" />
+    <rect class="ld-box" x="160" y="18" width="12" height="12" />
+    <text class="ld-label ld-mono" x="166" y="24.6" font-size="1.8" text-anchor="middle">0xabbff2dd</text>
+    <text class="ld-label" x="166" y="35.5" text-anchor="middle">b</text>
+  </g>
+  <!-- zusammen mit b (incremental-prevSib: gleicher Schritt wie die Gruppe davor); die Referenz wird von b aus (von rechts nach links) gezogen -->
+  <path class="incremental-prevSib unroll-left ld-line ld-dashed" d="M 166 18 V 11 H 52" />
+</svg>
+</div></ld-card></ld-deck></ld-topic>
 <ld-topic id="bereinigung-von-objekten"><h2>Bereinigung von Objekten</h2><p>Verweist keine Referenzvariable mehr auf ein Objekt im Speicher, dann wird es automatisch vom <em>Garbage Collector</em> aus dem Speicher entfernt, d. h. der Entwickler muss sich nicht explizit um die Speicherbereinigung kümmern.</p><p>Es ist insbesondere nicht notwendig, Referenzvariablen auf <code class="java"><span class="keyword">null</span></code> zu setzen.</p><div class="accentuate"><p>Java unterstützt automatische <em>Garbage Collection</em>.</p></div></ld-topic>
 <ld-topic id="objekte-und-die-selbstreferenz-this"><h2>Objekte und die Selbstreferenz <span class="docutils literal">this</span></h2><ld-story><dl class="field-list simple"><dt>Objekt<span class="colon">:</span></dt><dd><p>Eine Instanz einer Klasse.</p></dd><dt>Definition<span class="colon">:</span></dt><dd><p><code class="java"><span class="keyword">this</span></code> ist eine Referenz auf das aktuelle Objekt. Es wird verwendet, um auf die Attribute und Methoden des aktuellen Objekts zuzugreifen.</p></dd></dl><aside class="admonition incremental" data-theme="example"><p class="admonition-title" data-theme="example-header"><span>Beispiel</span></p><pre class="code java copy-to-clipboard literal-block"><small class="ln"> 1</small><code data-lineno=" 1"><span class="keyword">class</span> <span class="name class">Auto</span> <span class="punctuation">{</span>
 </code><small class="ln"> 2</small><code data-lineno=" 2">    <span class="name class">String</span> marke<span class="punctuation">;</span>
