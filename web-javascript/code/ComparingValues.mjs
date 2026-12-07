@@ -3,7 +3,7 @@ import { log as show, ilog as log, done } from "./log.mjs";
 // Gleichheit           ==  // mit Typumwandlung (auch bei <, >, <=, >=)
 
 // strikt gleich        === // ohne Typumwandlung
-// strike Ungleichheit  !== // ohne Typumwandlung
+// strikte Ungleichheit !== // ohne Typumwandlung
 
 log('1 == "1":   ', 1 == "1");
 log('1 === "1":  ', 1 === "1");
@@ -85,5 +85,4 @@ log("undefined ", undefined ? "is truthy" : "is falsy");
 log("null      ", null      ? "is truthy" : "is falsy");
 log("0         ", 0         ? "is truthy" : "is falsy");
 log("1         ", 1         ? "is truthy" : "is falsy");
-
 done();

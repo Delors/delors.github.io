@@ -1,5 +1,3 @@
-// "express" and "cors" are CommonJS modules, which requires us to use the
-// "default import" syntax.
 import express from "express";
 
 // Cross-Origin Resource Sharing (CORS); This is required to allow the browser
@@ -30,6 +28,7 @@ app.get("/users", cors(), function (req, res) {
      }`);
 });
 
-app.listen(APP_PORT, function () {
-  console.log(`Users App @ http://127.0.0.1:${APP_PORT}`);
+const server = app.listen(APP_PORT, function () {
+  const { address, family, port } = server.address();
+  console.log(`Users App @ ${address}:${APP_PORT}`);
 });

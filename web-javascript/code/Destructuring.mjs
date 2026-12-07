@@ -33,5 +33,4 @@ ilog(
 let { k1, k2 } = { a: "a", b: "b" };
 ilog('let { k1, k2 } = { a: "a", b: "b" }:', "k1:", k1, ", k2:", k2);
 // "undefined undefined", weder k1 noch k2 sind definiert
-
 done();

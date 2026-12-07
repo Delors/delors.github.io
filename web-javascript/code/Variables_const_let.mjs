@@ -7,8 +7,8 @@ let   y = "yyy";
 function logValues() {
   const y = "---";
   console.log(`y=${y}`, `z=${z}`);
-
 }
+
 console.log(`y=${y}`, `z=${z}`);
 logValues();
 console.log(`y=${y}`, `z=${z}`);

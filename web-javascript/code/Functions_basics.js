@@ -68,11 +68,9 @@ log(fibGen.next().value); // 2
 /* Will cause an infinite loop:
   for (const i of fib()) console.log(i);
    // 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 ... */
-
 ////////////////////////////////////////////////////////////////////////////////
 // Helper functions and functionality for demonstration purposes only;
 // not part of this lecture unit!
-
 done();
 
 function log(...args) {

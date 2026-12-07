@@ -6,7 +6,6 @@ function add(x, y) {
 const add2 = add.bind(null, 2); // "null" is the value of "this"
 console.log(add2(3));
 
-
 function addToValue(b) {
   return this.x + b;
 }
