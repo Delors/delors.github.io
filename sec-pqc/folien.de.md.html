@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="author" content="Michael Eichberg" />
+<meta name="keywords" content="&quot;Quantenkryptographie&quot;, &quot;PQC&quot;, &quot;CRQC&quot;" />
+<meta name="description" content="Eine Einführung in Post-Quanten-Kryptographie" lang="de" xml:lang="de" />
+<meta name="id" content="vorlesung-einfuehrung_in_pqc" />
+<meta name="first-slide" content="last-viewed" />
+<meta name="exercises-passwords" content="MTAwMDAw:73vvRwP68G4r4bSmsYzkjsCCYFSfkqAwHbLGXTwhUNs=:GwA7jKDAJ19k3L4l:+NNIQ38anTLnLFlSnXTu3umEyQ==" />
+<meta name="version" content="LD2 RENAISSANCE" />
+<title>Einführung in Post-Quanten-Kryptographie</title>
+<link rel="stylesheet" href="../shared/ext/katex/katex.min.css" />
+<script src="../LectureDoc2/dist/src/ld.js" type="module"></script>
+<link rel="stylesheet" href="../LectureDoc2/dist/src/ld.css" />
+<style>@import url("../LectureDoc2/dist/src/css/themes/dhbw.css") layer(theme);</style>
+<style>/* ---------------------------------------------------------------------------
+   Shared classes for the SVG drawings of LectureDoc2 decks.
+
+   Include with `ld.include-styles` (in a project: in `myst.yml`, together with
+   `ld-svg-defs.svg` in `ld.include-globals`). Documentation:
+   LectureDoc2Author/docs-svgs.md; the colour model: LectureDoc2/SVGs.md.
+
+   - Opt-in only: every rule needs an `ld-` class and matches only inside an
+     <svg>. Nothing here styles `line`, `path` or `text` as such, so drawings
+     that do not use the classes are unaffected.
+   - Everything paints with `currentColor`. The colour modifiers (`ld-muted`,
+     `ld-accent`, ...) only set `color`, so they work on a single element as
+     well as on a <g> or the root <svg>, and they follow the surrounding
+     [data-theme] (admonitions!).
+   - Lengths are in `em`, i.e. relative to the drawing's font-size. A drawing
+     that sets the size of a normal label as `font-size` on its root gets
+     stroke widths and dash patterns that match every other drawing.
+   - All rules sit in the cascade layer `ld-svg`. A deck's own CSS is not
+     layered and therefore always wins, whatever its specificity.
+   --------------------------------------------------------------------------- */
+
+@layer ld-svg {
+    /* ---- colour modifiers ------------------------------------------------ */
+
+    svg.ld-muted,
+    svg .ld-muted {
+        color: var(--muted-color);
+    }
+    svg.ld-accent,
+    svg .ld-accent {
+        color: var(--accent-color);
+    }
+    svg.ld-danger,
+    svg .ld-danger {
+        color: var(--danger-color);
+    }
+    svg.ld-success,
+    svg .ld-success {
+        color: var(--success-color);
+    }
+    svg.ld-info,
+    svg .ld-info {
+        color: var(--info-color);
+    }
+    svg.ld-warning,
+    svg .ld-warning {
+        color: var(--warning-color);
+    }
+
+    /* ---- lines ----------------------------------------------------------- */
+
+    svg .ld-line,
+    svg .ld-connector {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 0.1em;
+    }
+
+    /* A line with an arrowhead (ld-svg-defs.svg). The tip lies
+       1.5 x stroke-width beyond the line's end point. */
+    svg .ld-connector {
+        marker-end: url(#ld-arrow);
+    }
+
+    /* A marker is coloured where it is defined, not where it is used; the
+       modifiers therefore also have to switch the marker. Put the modifier on
+       the connector itself or on its closest group. */
+    :is(svg.ld-muted, svg .ld-muted) .ld-connector,
+    svg .ld-connector.ld-muted {
+        marker-end: url(#ld-arrow-muted);
+    }
+    :is(svg.ld-accent, svg .ld-accent) .ld-connector,
+    svg .ld-connector.ld-accent {
+        marker-end: url(#ld-arrow-accent);
+    }
+    :is(svg.ld-danger, svg .ld-danger) .ld-connector,
+    svg .ld-connector.ld-danger {
+        marker-end: url(#ld-arrow-danger);
+    }
+    :is(svg.ld-success, svg .ld-success) .ld-connector,
+    svg .ld-connector.ld-success {
+        marker-end: url(#ld-arrow-success);
+    }
+    :is(svg.ld-info, svg .ld-info) .ld-connector,
+    svg .ld-connector.ld-info {
+        marker-end: url(#ld-arrow-info);
+    }
+    :is(svg.ld-warning, svg .ld-warning) .ld-connector,
+    svg .ld-connector.ld-warning {
+        marker-end: url(#ld-arrow-warning);
+    }
+
+    svg .ld-dashed {
+        stroke-dasharray: 0.4em 0.25em;
+    }
+    svg .ld-dotted {
+        stroke-dasharray: 0 0.25em;
+        stroke-linecap: round;
+    }
+
+    /* ---- shapes ---------------------------------------------------------- */
+
+    svg .ld-box {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 0.1em;
+    }
+    /* Three fill levels of the current colour: background region, element,
+       emphasised element. They stack: a cell on a panel is darker still. */
+    svg .ld-panel {
+        fill: currentColor;
+        fill-opacity: 0.1;
+    }
+    svg .ld-cell {
+        fill: currentColor;
+        fill-opacity: 0.3;
+    }
+    svg .ld-highlight {
+        fill: currentColor;
+        fill-opacity: 0.65;
+    }
+
+    /* ---- text ------------------------------------------------------------ */
+
+    svg .ld-label {
+        fill: currentColor;
+    }
+    /* Text on a filled shape (e.g. on an ld-highlight). */
+    svg .ld-label-on-fill {
+        fill: var(--background-color);
+    }
+    /* Deliberately no `text-anchor` here: on a <tspan> in the middle of a
+       line it would re-anchor that chunk. Centre on the <text> or the <g>. */
+    svg .ld-mono {
+        font-family: var(--monospaced-font-family);
+    }
+}
+</style>
+</head>
+<body data-theme="<light-dark>">
+<ld-globals><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!--
+    Shared definitions for the SVG drawings of LectureDoc2 decks.
+
+    Include this file ONCE per document with `ld.include-globals` (in a project:
+    in `myst.yml`, together with `ld-svg.css` in `ld.include-styles`). It is put
+    verbatim into <ld-globals>; every drawing inlined with {include-svg} can
+    then use the markers with `marker-end="url(#ld-arrow)"`.
+
+    Documentation: LectureDoc2Author/docs-svgs.md (catalog and usage) and
+    LectureDoc2/SVGs.md (why shared definitions live in <ld-globals>).
+
+    All markers follow the same rules:
+
+    - markerUnits="strokeWidth": a marker scales with the line it sits on.
+    - orient="auto-start-reverse": used as `marker-start`, an arrowhead points
+      backwards - one marker also draws a double-headed arrow.
+    - The outermost painted point lies exactly 1.5 x stroke-width beyond the
+      end point of the line. To let a tip touch a target, end the line
+      1.5 x stroke-width before it. The line's own (butt) end is hidden under
+      the head: 1.5 x stroke-width before the tip the head is already wider
+      than the line.
+    - Colour: `currentColor`, resolved at the DEFINITION site. <ld-globals> is
+      a child of <body>, which carries [data-theme] and therefore
+      `color: var(--color)` - so the plain markers have the deck's foreground
+      colour. The coloured variants set `color` to a theme variable on the
+      <marker> itself. Neither `light-dark()` (follows the OS only) nor
+      `context-stroke` (not implemented in WebKit) is used; see SVGs.md.
+    - A marker takes the colour of <body>, not of the admonition a drawing
+      sits in. Inside an admonition with its own theme, prefer a variant.
+-->
+<defs>
+
+    <!-- Filled arrowhead: 6 long, 5 wide; tip at +1.5, back at -4.5. -->
+    <marker id="ld-arrow" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+
+    <!-- The same arrowhead in the theme's semantic colours. -->
+    <marker id="ld-arrow-muted" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--muted-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-accent" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--accent-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-danger" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--danger-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-success" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--success-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-info" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--info-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+    <marker id="ld-arrow-warning" viewBox="-4.5 -2.5 6 5" refX="0" refY="0"
+            markerWidth="6" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" style="color: var(--warning-color)">
+        <path d="M -4.5 -2.5 L 1.5 0 L -4.5 2.5 Z" fill="currentColor" />
+    </marker>
+
+    <!-- Open arrowhead (chevron), same opening angle as ld-arrow. The mitred
+         vertex sits at +0.2; the mitre reaches +1.5. -->
+    <marker id="ld-arrow-open" viewBox="-5 -2.5 6.5 5" refX="0" refY="0"
+            markerWidth="6.5" markerHeight="5" markerUnits="strokeWidth"
+            orient="auto-start-reverse" overflow="visible">
+        <path d="M -4.3 -1.875 L 0.2 0 L -4.3 1.875" fill="none"
+              stroke="currentColor" stroke-width="1"
+              stroke-linejoin="miter" stroke-miterlimit="4" />
+    </marker>
+
+    <!-- Dot, centred on the end point (e.g. the start of a flow). -->
+    <marker id="ld-dot" viewBox="-1.5 -1.5 3 3" refX="0" refY="0"
+            markerWidth="3" markerHeight="3" markerUnits="strokeWidth">
+        <circle r="1.5" fill="currentColor" />
+    </marker>
+
+</defs>
+</svg>
+</ld-globals>
+<template>
+<ld-topic id="vorlesung-einfuehrung_in_pqc"><h1 class="title">Einführung in Post-Quanten-Kryptographie</h1><dl class="docinfo"><dt class="dozent">Dozent<span class="colon">:</span></dt><dd class="dozent"><a class="reference external" href="../cv/folien.de.md.html">Prof. Dr. Michael Eichberg</a></dd><dt class="contact">Kontakt<span class="colon">:</span></dt><dd class="contact"><a class="reference external" href="mailto:michael.eichberg@dhbw.de">michael.eichberg@dhbw.de</a>
+, Raum 149B</dd><dt class="version">Version<span class="colon">:</span></dt><dd class="version">1.0.0</dd></dl><ld-supplemental><dl class="field-list"><dt>Folien<span class="colon">:</span></dt><dd><p><a class="reference external" href="https://delors.github.io/sec-pqc/folien.de.md.html">https://delors.github.io/sec-pqc/folien.de.md.html</a></p><p><a class="reference external" href="https://delors.github.io/sec-pqc/folien.de.md.html.pdf">https://delors.github.io/sec-pqc/folien.de.md.html.pdf</a></p></dd><dt>Fehler melden<span class="colon">:</span></dt><dd><p><a class="reference external" href="https://github.com/Delors/delors.github.io/issues">https://github.com/Delors/delors.github.io/issues</a></p></dd></dl><dl class="field-list simple"><dt>KI Verwendung<span class="colon">:</span></dt><dd><p>Bei der Erstellung der Unterlagen wurden KI Assistenten (insbesondere Claude
+aber ggf. auch ChatGPT, Ollama mit Gemma/LLama/Qwen oder OpenCode mit
+Kimi/Qwen/Deepseek...) unterstützend eingesetzt.
+Dies erfolgte insbesondere zur Unterstützung bei der Generierung von Grafiken
+(d. h. SVG Dateien), oder um sich Übersichtstabellen generieren zu lassen.
+Weiterhin wurde KI zur allgemeinen Qualitätssicherung eingesetzt.
+Inhalte, die ggf. von der KI vorgeschlagen wurden, wurden im Falle der
+Übernahme explizit validiert und angepasst.</p></dd></dl></ld-supplemental></ld-topic>
+<ld-topic class="new-section" id="motivation"><h2>Motivation</h2></ld-topic>
+<ld-topic id="von-der-notwendigkeit-von-post-quanten-kryptografie"><h2>Von der Notwendigkeit von Post-Quanten-Kryptografie</h2><ld-deck><ld-card><blockquote class="epigraph"><p><strong>A joint statement from partners from 18 EU member states[...]</strong></p><p>This threat to cryptography [i. e. established public-key cryptography is no longer secure] is posed by the development of a [...] quantum computer, which can break traditional public-key cryptographic schemes, [...] due to Shor’s algorithm. While there are currently no such cryptographically relevant quantum computers (CRQC) available, their development is progressing rapidly [...] <span class="incremental">preparing for the quantum threat should be considered an integral aspect of cyber security risk management.</span></p><p><span class="incremental">[...] we currently strongly recommend to deploy PQC in hybrid solutions for most use-cases, i.e. combining a deployed cryptographic scheme with PQC in such a way that the combination remains secure even if one of its components is broken.</span></p><p><span class="incremental">[...] The transition should also consider cryptoagility, allowing to ensure a more resilient transition to PQC[...]</span></p><p class="attribution">—<a class="reference external" href="https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/PQC-joint-statement.pdf?__blob=publicationFile&#x26;v=3">Nov. 27,2024; Securing Tomorrow, Today: Transitioning to PQC</a></p></blockquote></ld-card><ld-card class="incremental"><blockquote class="epigraph"><p>Die US-amerikanischen KI-Firmen [...] haben nach eigenen Angaben unabhängig voneinander Schwachstellen in kryptografischen Verfahren entdeckt [...]. [...] <span class="incremental">Die Schwachstellen lägen in der zugrunde liegenden Mathematik und seien demnach schon immer vorhanden gewesen.</span> <span class="incremental">Die Post-Quanten-Standards des National Institute of Standards and Technology (Nist) seien von den Ergebnissen nicht betroffen.</span></p><p><span class="incremental">[Die Firmen] unterstützen demnach die Forderung nach einem <em>schnelleren Wechsel zu Post-Quanten-Kryptografie</em>. Diese Verfahren beruhen auf anderen mathematischen Prinzipien, welche die beschriebenen Schwächen offenbar nicht teilen. Frühere Umstellung, kaum technische Details [die Firmen] wollen ihre eigenen Systeme nun schneller auf Post-Quanten-Kryptografie umstellen. Arbeiten, die ursprünglich erst in mehreren Jahren abgeschlossen werden sollten, sind nun für die erste Jahreshälfte 2027 vorgesehen. <strong>Bei kritischen Systemen soll die Umstellung noch früher abgeschlossen sein.</strong></span></p></blockquote></ld-card></ld-deck></ld-topic>
+<ld-topic id="quantencomputer-bedrohungsbewertung"><h2>Quantencomputer - Bedrohungsbewertung</h2><ld-deck><ld-card><blockquote class="epigraph"><p>[...] preparing for the quantum threat should be considered an integral aspect of cybersecurity risk management. In an attempt to quantify the risk, the 2023 issue of the Quantum Threat Timeline conducted a survey among 37 international leading experts from academia and industry. Out of these, 17 estimated the risk that a CRQC appears within a 10-year timeframe higher than 5%. Moreover, 10 of these respondents even indicated a likelihood of about 50% or more.</p><p><span class="incremental">[...] To ensure an acceptable level of readiness, we recommend that these should be protected against "store now, decrypt later" attacks as soon as possible, latest by the end of 2030.</span></p><p class="attribution">—<a class="reference external" href="https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/PQC-joint-statement.pdf?__blob=publicationFile&#x26;v=3">Nov. 27, 2024; Securing Tomorrow, Today: Transitioning to PQC</a></p></blockquote></ld-card><ld-card class="incremental"><blockquote class="epigraph"><p>[...] the JVG algorithm completely upends existing time projections. The Advanced Quantum Technologies Institute (AQTI) announced March 2, 2026, “The JVG algorithm requires thousand-fold less quantum computer resources, such as qubits and quantum gates. <strong>Research extrapolations suggest</strong> it will <em>require less than 5,000 qubits to break encryption methods used in RSA and ECC</em>.”<a class="brackets" href="#footnote-4" id="footnote-reference-4" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a></p><p class="attribution">—<a class="reference external" href="https://www.securityweek.com/quantum-decryption-of-rsa-is-much-closer-than-expected/">March 3, 2026; Securityweek: Quantum Decryption of RSA Is Much Closer Than Expected</a> bzw.
+<a class="reference external" href="https://doi.org/10.20944/preprints202510.1649.v3">Feb. 13 2026; Jesse Van Griensven Thé, Victor Oliveira Santos, Bahram Gharabaghi; A Novel Hybrid Quantum Circuit for Integer Factorization: End-to-End Evaluation in Simulation and Real Quantum Hardware</a></p></blockquote><aside class="footnote-list brackets"><aside class="footnote brackets" id="footnote-4" role="doc-footnote"><span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#footnote-reference-4">4</a><span class="fn-bracket">]</span></span><p>Markup wurde nachträglich hinzugefügt. <span class="warning">Die zugrundeliegende Forschung hat (Stand März 2026) bisher kein Peer-Review-Verfahren durchlaufen.</span></p></aside></aside></ld-card><ld-card class="incremental"><blockquote class="epigraph"><p><strong>Is RSA Safe? New Study Argues Quantum Computers Face A Hard Ceiling</strong></p><p>A PNAS study proposes Rational Quantum Mechanics, [...] The research estimates a practical upper bound of roughly 200 to 1,000 fully usable qubits, beyond which quantum computers would lose their expected exponential advantage. [... and hence, RSA would remain safe.]</p><p class="attribution">—<a class="reference external" href="https://thequantuminsider.com/2026/03/19/is-rsa-safe-new-study-argues-quantum-computers-face-a-hard-ceiling/">Matt Swayne; March 19, 2026 - Quantum Insider</a></p></blockquote><aside class="admonition" data-theme="attention"><p class="admonition-title" data-theme="attention-header">Achtung!</p><p>Die zugrunde liegende Forschungsarbeit wurde zwar einem Peer-Review unterzogen, aber einige relevante Fragen sind noch nicht beantwortet. <strong>Es ist keine sinnvolle Sicherheitsstrategie darauf zu setzten, dass RSA vielleicht doch sicher bleibt!</strong></p></aside></ld-card></ld-deck></ld-topic>
+<ld-topic class="new-section" id="verfahren-und-algorithmen"><h2>Verfahren und Algorithmen</h2></ld-topic>
+<ld-topic id="todo-quanten-key-distribution"><h2>TODO Quanten-Key-Distribution</h2></ld-topic>
+<ld-topic id="post-quanten-kryptografie-standardisierte-algorithmen"><h2>Post-Quanten-Kryptografie – Standardisierte Algorithmen</h2><ld-story><table class="booktabs zebra sticky-header compact incremental-table-rows fade-in" style="width: 100%;"><colgroup><col style="width: 6.7%"><col style="width: 20.0%"><col style="width: 33.3%"><col style="width: 20.0%"><col style="width: 20.0%"></colgroup><thead><tr><th class="head"><p>Verfahren</p></th><th class="head"><p>Art</p></th><th class="head"><p>Zweck</p></th><th class="head"><p>Einsatz</p></th><th class="head"><p>Ersetzt / Ergänzt</p></th></tr></thead><tbody><tr><td><p>ML-KEM</p><p>(Kyber)</p><p><span class="peripheral">FIPS 203 · ML-KEM-512 /-768 /-1024</span></p></td><td><p><em>Key Encapsulation Mechanism</em> (KEM), gitterbasiert (Module-LWE)</p></td><td><p>Aushandlung eines gemeinsamen Geheimnisses (z. B. Schlüssel für ein symmetrisches Verschlüsselungsverfahren)</p></td><td><p>TLS 1.3 (hybrid mit X25519), SSH, Signal</p></td><td><p>(EC)DH, RSA-Schlüsseltransport</p></td></tr><tr><td><p>ML-DSA</p><p>(Dilithium)</p><p><span class="peripheral">FIPS 204 · ML-DSA-44 /-65 /-87</span></p></td><td><p>Signaturverfahren, gitterbasiert (Module-LWE/-SIS)</p></td><td><p>Digitale Signaturen</p><p>(Normale Anwendungen)</p></td><td><p>Zertifikate/<wbr>PKI, Code- und Update-Signaturen</p></td><td><p>RSA-, (EC)DSA-, EdDSA-Signaturen</p></td></tr><tr><td><p>SLH-DSA</p><p>(SPHINCS+)</p><p><span class="peripheral">FIPS 205</span></p></td><td><p>Signaturverfahren, hashbasiert (SHA-2 oder SHAKE)</p></td><td><p>Digitale Signaturen</p><p>(konservative Alternative, unabhängig von Gitterannahmen)</p></td><td><p>Firmware, Root-Zertifikate (große Signaturen, langsames Signieren)</p></td><td><p>Ergänzt ML-DSA</p></td></tr><tr><td><p><span class="obsolete">Classic McEliece</span></p><p><span class="peripheral">ISO-standardisiert (Juni 2026)</span> <a class="brackets" href="#footnote-BSI" id="footnote-reference-BSI" role="doc-noteref"><span class="fn-bracket">[</span>BSI<span class="fn-bracket">]</span></a></p></td><td><p><span class="obsolete">Key Encapsulation Mechanism (KEM), fehlerkorrigierender Codes</span></p></td><td><p><span class="obsolete">Schlüsselaustauschverfahren; sehr große öffentliche Schlüssel (ca. 260 KB – 1,3 MB)</span></p></td><td><p><span class="obsolete">Nischen mit langlebigen, statischen Schlüsseln (z. B. VPNs)</span></p></td><td><p><span class="obsolete">Alternative zu ML-KEM</span></p></td></tr></tbody></table></ld-story><ld-supplemental embed-in-document-flow=""><blockquote class="epigraph"><p><strong>Post-Quanten-Krypto: BSI besorgt über McEliece</strong></p><p><em>Das BSI hat Forschungsergebnisse zu einem der ältesten quantensicheren Kryptoverfahren analysiert und rät vom Einsatz ab – zumindest für neue Projekte.</em> [...]</p><p>[...] Es sollte auch dann noch Sicherheit bieten, wenn Quantencomputer die herkömmlichen Verfahren wie RSA und Diffie-Hellman knacken können. [...] Jüngste Erkenntnisse säen jedoch Zweifel an der Widerstandsfähigkeit von Classic McEliece gegen Angriffe, die gar <strong>keine Quantencomputer benötigen</strong>.</p><p class="attribution">—<a class="reference external" href="https://www.heise.de/news/Post-Quanten-Krypto-BSI-besorgt-ueber-McEliece-11473897.html">Jürgen Schmidt, Heise.de; 6.10.2026</a></p></blockquote></ld-supplemental><aside class="footnote-list brackets"><aside class="footnote brackets" id="footnote-BSI" role="doc-footnote"><span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#footnote-reference-BSI">BSI</a><span class="fn-bracket">]</span></span><p><a class="reference external" href="https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Hinweis_Classic_McEliece.html">BSI - Hinweis Classic McEliece; 29.09.2026</a></p></aside></aside></ld-topic>
+</template>
+</body>
+</html>

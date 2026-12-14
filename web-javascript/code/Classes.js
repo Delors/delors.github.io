@@ -76,11 +76,11 @@ for (let v of q) { console.log(v); }
 
 try {
   /* "first" is not the name of the private field!
-     Hence, q.first is not our private field and:
+     Hence:
 
       console.log("q.first", q.first);
 
-    would result in a run-time error.
+     would print out "undefined".
   */
   /* Accessing the private field #first results in a error at load time:
      Load time error: console.log("q.#first", q.#first);
