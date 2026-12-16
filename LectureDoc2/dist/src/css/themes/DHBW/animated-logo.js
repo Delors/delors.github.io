@@ -1,4 +1,4 @@
-import{a as t}from"../../../chunk-2DJEY3MB.js";import"../../../chunk-PAEI7YB2.js";import"../../../chunk-5VY55ISN.js";var o=`
+import{a as t}from"../../../chunk-PSSMSH7T.js";import"../../../chunk-PAEI7YB2.js";import"../../../chunk-5VY55ISN.js";var o=`
     <style>
     dhbw-logo {
         position: absolute;
